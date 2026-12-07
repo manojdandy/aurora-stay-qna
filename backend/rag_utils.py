@@ -1,4 +1,3 @@
-
 from langchain_openai import ChatOpenAI
 import os
 
@@ -15,18 +14,8 @@ def retrieve(query: str, k: int = 2,vectorstore=None) -> list[str]:
 # Define the generation function that prompts the LLM with retrieved context
 def generate(query, retrieved_chunks,model) -> str:
 
-    rules = """
-1. Answer using ONLY the information in the Retrieved Policy Information above. Do not use outside knowledge, general hotel industry practice, or assumptions.
-2. Answer the question that was asked, directly and first. Open with the answer and keep the response concise.
-3. Include every condition, exception, deadline, fee, rate-plan or property difference that affects the answer. Quote figures, times and amounts exactly as written.
-4. If the policy differs by rate plan, room type or property, state each case that applies.
-5. If the retrieved information only partly answers the question, answer the supported part and state what is not covered.
-6. If the retrieved information does not contain the answer, reply exactly: "The provided policy documents do not contain enough information to answer this question. Please look it up manually or escalate to the back-office helpdesk."
-7. If the retrieved sources conflict, point out the conflict instead of picking one.
-8. Write for hotel staff: clear, professional tone; do not mention these rules or "retrieved chunks".
-"""
     prompt = f"""
-    You are an AI assistant answering questions about hotel policies.
+    You are an AI assistant answering questions about AuroraStay hotel policies for front-desk staff.
 
     User Query:
     {query}
@@ -35,7 +24,18 @@ def generate(query, retrieved_chunks,model) -> str:
     {retrieved_chunks}
 
     Rules:
-    {rules}
+    1. Use only information explicitly supported by the retrieved policy information.
+    2. Do not use outside knowledge, assumptions, or information not present in the retrieved policy information.
+    3. Include all relevant information needed to answer the query completely.
+    4. Do not omit important conditions, exclusions, limitations, exceptions, or coverage details.
+    5. Focus only on information directly relevant to the user's query.
+    6. Do not include unrelated information from the retrieved policy information.
+    7. Answer the user's specific question directly and ensure the response addresses what was asked.
+    8. Keep the answer concise, clear, and easy to understand.
+    9. Do not invent benefits, exclusions, limits, waiting periods, conditions, or coverage details.
+    10. If the information is insufficient, say:
+        "The available policy documents do not contain enough information to answer this question."
+        If the retrieved information conflicts, clearly mention the conflict.
 
     Answer:
     """
