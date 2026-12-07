@@ -1,4 +1,3 @@
-
 # Import necessary libraries
 from flask import Flask, request, jsonify
 from langchain_huggingface import HuggingFaceEmbeddings
@@ -213,8 +212,4 @@ def answer():
 # ---------------------------------------------------------
 
 if __name__ == "__main__":
-    import os
-
-    port = int(os.environ.get("PORT", "7860"))
-    debug = os.environ.get("FLASK_DEBUG", "1").strip().lower() not in ("0", "false", "no")
-    rag_api.run(debug=debug, host="0.0.0.0", port=port, use_reloader=debug)
+    rag_api.run(debug=True)
